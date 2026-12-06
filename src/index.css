@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+/* `dark:` follows <html data-theme="dark">, same convention as liquid-glass. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #070b16;
+  color: #eef2f8;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(88, 166, 255, 0.45);
+}
+
+/* Aurora backdrop: the colour field the glass refracts. Fixed, behind all. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(56, 120, 246, 0.5), transparent 62%),
+    radial-gradient(900px 560px at 88% 4%, rgba(168, 85, 247, 0.42), transparent 60%),
+    radial-gradient(1000px 700px at 78% 88%, rgba(20, 184, 166, 0.34), transparent 62%),
+    radial-gradient(760px 520px at 6% 92%, rgba(236, 72, 153, 0.3), transparent 60%),
+    radial-gradient(640px 420px at 52% 46%, rgba(245, 158, 11, 0.16), transparent 65%),
+    linear-gradient(180deg, #0a1020 0%, #070b16 55%, #05070f 100%);
+}
+
+.aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, black 30%, transparent 78%);
+}
+
+/* Thin scrollbars inside glass tables. */
+.glass-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+.glass-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.glass-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
