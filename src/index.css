@@ -4,8 +4,10 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', Roboto, Inter,
+    Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 html {
@@ -14,52 +16,78 @@ html {
 
 body {
   margin: 0;
-  background: #070b16;
-  color: #eef2f8;
+  background: #060607;
+  color: #f5f5f7;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(88, 166, 255, 0.45);
+  background: rgba(10, 132, 255, 0.45);
 }
 
-/* Aurora backdrop: the colour field the glass refracts. Fixed, behind all. */
-.aurora {
+/*
+ * Backdrop: near-black neutral with two quiet colour fields, so the clear
+ * glass has something to bend without turning the page into a light show.
+ * Fixed, behind everything; gradients only (the glass engine reads those).
+ */
+.backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   background:
-    radial-gradient(1100px 620px at 12% -8%, rgba(56, 120, 246, 0.5), transparent 62%),
-    radial-gradient(900px 560px at 88% 4%, rgba(168, 85, 247, 0.42), transparent 60%),
-    radial-gradient(1000px 700px at 78% 88%, rgba(20, 184, 166, 0.34), transparent 62%),
-    radial-gradient(760px 520px at 6% 92%, rgba(236, 72, 153, 0.3), transparent 60%),
-    radial-gradient(640px 420px at 52% 46%, rgba(245, 158, 11, 0.16), transparent 65%),
-    linear-gradient(180deg, #0a1020 0%, #070b16 55%, #05070f 100%);
+    radial-gradient(1200px 640px at 50% -12%, rgba(76, 96, 255, 0.17), transparent 64%),
+    radial-gradient(900px 560px at 88% 22%, rgba(45, 212, 191, 0.07), transparent 62%),
+    radial-gradient(1000px 700px at 8% 78%, rgba(124, 93, 250, 0.09), transparent 64%),
+    linear-gradient(180deg, #0a0a0c 0%, #060607 46%, #050506 100%);
 }
 
-.aurora::after {
+/* Hairline of light along the very top, like a machined edge. */
+.backdrop::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(120% 90% at 50% 0%, black 30%, transparent 78%);
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
 }
 
-/* Thin scrollbars inside glass tables. */
-.glass-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+/* Plain panel: the layout surface. Glass is for the controls on it. */
+.panel {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.032);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 24px 60px rgba(0, 0, 0, 0.35);
 }
-.glass-scroll::-webkit-scrollbar {
+
+.panel-inner {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Thin scrollbars inside tables. */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
-.glass-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22);
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 999px;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+a {
+  text-underline-offset: 3px;
 }
